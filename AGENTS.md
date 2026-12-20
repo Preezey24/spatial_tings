@@ -27,8 +27,8 @@
 - Check the current files before resuming and update this handoff as work progresses. Continue to honour pending review checkpoints across conversations.
 - download_slats.py uses SlatsClient to retrieve layer 257 (2023–24 change) near Emerald. The first run saved 2,183 features in five GeoJSON pages under data/raw/slats/change_2023_2024/.
 - The existing GeoPackages under data/raw/slats/ were created separately. Open projects/emerald_slats.qgz for the corrected woody and non-woody styling.
-- QgisConfig uses Pydantic Settings. The bundled Pydantic and core versions conflict. Install project dependencies with `/Applications/QGIS.app/Contents/MacOS/python -m pip install --target .deps -r requirements.txt`.
-- Run `PYTHONPATH="$PWD/.deps" QT_QPA_PLATFORM=offscreen /Applications/QGIS.app/Contents/MacOS/python spatial_app.py` from the project root. Expect 100.0. Runtime verification is pending dependency installation.
+- Manage dependencies with uv and pyproject.toml. Run `uv sync` from the root. Python 3.12 matches the installed QGIS runtime.
+- Run `PYTHONPATH="$PWD/.venv/lib/python3.12/site-packages" QT_QPA_PLATFORM=offscreen /Applications/QGIS.app/Contents/MacOS/python spatial_app.py` from the project root. Expect 100.0. Runtime verification is pending dependency installation.
 - This workspace currently contains the geometry example. The SLATS files described here are absent.
 - Some downloaded features fall outside the requested bounds. Check intersections and clip to the study area before calculating regional areas.
 
